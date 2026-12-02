@@ -1,5 +1,6 @@
 # Jenkins plugins (jenkins-plugin-cli resolves their dependencies). Versions float to the newest
-# release compatible with the LTS core in the Dockerfile; rebuild the image to update.
+# release: they don't step back to fit an older core, so the build fails when the core in the
+# Dockerfile falls too far behind. Rebuild the image to update; bump the LTS when it fails.
 configuration-as-code
 job-dsl
 workflow-aggregator
