@@ -7,10 +7,10 @@ TF_TEST_DIRS := terraform/modules/host terraform/modules/app-storage terraform/m
 SHELL_SCRIPTS := $(wildcard scripts/*.sh tests/*.sh)
 
 .PHONY: lint test tf-lint tf-fmt tf-validate tflint tf-test ansible-lint yamllint shellcheck hadolint python-check \
-        compose-test templates-test web-routes-test docker-check clean
+        compose-test templates-test web-routes-test inventory-test docker-check clean
 
 lint: tf-lint ansible-lint yamllint shellcheck hadolint python-check
-test: tf-test compose-test templates-test web-routes-test
+test: tf-test compose-test templates-test web-routes-test inventory-test
 
 tf-lint: tf-fmt tf-validate tflint
 
@@ -58,6 +58,10 @@ compose-test:
 
 templates-test:
 	tests/templates.sh
+
+# The dynamic inventory's compose expressions, without AWS.
+inventory-test:
+	tests/inventory.sh
 
 web-routes-test:
 	tests/web-routes.sh
