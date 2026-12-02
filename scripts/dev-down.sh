@@ -58,7 +58,7 @@ if aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
     fi
     terraform -chdir="$P" destroy -auto-approve -input=false \
       -var "state_bucket=$BUCKET" -var "region=$REGION" ${var_args[@]+"${var_args[@]}"}
-    [[ -n "$JENKINS_IP" ]] && ssh-keygen -R "$JENKINS_IP" >/dev/null 2>&1 || true
+    if [[ -n "$JENKINS_IP" ]]; then ssh-keygen -R "$JENKINS_IP" >/dev/null 2>&1 || true; fi
   else
     echo "Not created, skipping."
   fi
