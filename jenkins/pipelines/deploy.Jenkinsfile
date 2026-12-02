@@ -24,7 +24,6 @@ pipeline {
   }
   environment {
     ANSIBLE_FORCE_COLOR = '1'
-    ANSIBLE_PRIVATE_NETWORK = 'true'
     ANSIBLE_CONFIG = "${WORKSPACE}/ansible/ansible.cfg"
     // Containers run as the jenkins uid with no home of their own: npm, Expo and Ansible write here.
     HOME = "${WORKSPACE}/.home"
@@ -133,7 +132,7 @@ pipeline {
         ]) {
           dir('ansible') {
             sh """
-              ansible-playbook playbooks/deploy.yml --private-key "\$SSH_KEY" \
+              ansible-playbook playbooks/deploy.yml -e private_network=true --private-key "\$SSH_KEY" \
                 -e deploy_backend_dir=\$WORKSPACE/src/backend \
                 -e deploy_backend_ref=${params.BACKEND_REF} \
                 -e deploy_image_tag=\$IMAGE_TAG \

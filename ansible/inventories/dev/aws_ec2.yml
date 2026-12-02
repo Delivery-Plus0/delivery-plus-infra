@@ -20,10 +20,14 @@ keyed_groups:
     prefix: ""
     separator: ""
     leading_separator: false
+# `-e private_network=true` reaches `compose` through this (Jenkins passes it). Not an environment
+# variable: inventory plugins render `compose` with lookups disabled, and a failing expression is skipped
+# silently, which left ansible_host unset and SSH trying the Name tag as a hostname.
+use_extra_vars: true
 compose:
   # From Jenkins, hosts are reached over the VPC (the app host only admits Jenkins' security group);
-  # from an admin workstation, over the Elastic IP.
-  ansible_host: private_ip_address if lookup('env', 'ANSIBLE_PRIVATE_NETWORK') == 'true' else public_ip_address
+  # from an admin workstation, over the Elastic IP. tests/inventory.sh checks both.
+  ansible_host: private_ip_address if (private_network | default(false) | bool) else public_ip_address
   host_public_ip: tags.PublicIp
   host_private_ip: private_ip_address
   base_domain: tags.BaseDomain

@@ -21,7 +21,6 @@ pipeline {
   }
   environment {
     ANSIBLE_FORCE_COLOR = '1'
-    ANSIBLE_PRIVATE_NETWORK = 'true'
     ANSIBLE_CONFIG = "${WORKSPACE}/ansible/ansible.cfg"
   }
   stages {
@@ -42,7 +41,7 @@ pipeline {
         withCredentials([sshUserPrivateKey(credentialsId: 'app-ssh', keyFileVariable: 'SSH_KEY')]) {
           dir('ansible') {
             sh """
-              ansible-playbook playbooks/app.yml --private-key "\$SSH_KEY" ${params.CHECK_MODE ? '--check --diff' : ''}
+              ansible-playbook playbooks/app.yml -e private_network=true --private-key "\$SSH_KEY" ${params.CHECK_MODE ? '--check --diff' : ''}
             """
           }
         }
