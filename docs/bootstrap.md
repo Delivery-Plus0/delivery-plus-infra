@@ -2,6 +2,8 @@
 
 This runs once per AWS account, from an admin workstation, and takes about 30 minutes. Afterwards, everything goes through Jenkins.
 
+`scripts/dev-up.sh` runs steps 1 to 4 in one go; see [Taking it all down and back up](#taking-it-all-down-and-back-up).
+
 ```mermaid
 flowchart TB
     k[1. Deploy key pair] --> s[2. State bucket<br/>terraform/bootstrap]
@@ -107,3 +109,16 @@ The backend's first super admin is `admin@<ip-with-dashes>.sslip.io`. Its passwo
 ## Pointing the mobile apps at the dev environment
 
 Set `EXPO_PUBLIC_API_BASE_URL=https://api.<ip-with-dashes>.sslip.io` in the app's `.env` (the app repositories' README), and restart Expo. `http://localhost:8081`–`8083` are already allowed by CORS for Expo on a developer machine.
+
+## Taking it all down and back up
+
+`dev-power ACTION=stop` stops the hosts, but the volumes and IP addresses are still billed. To stop paying entirely, delete everything and rebuild it later:
+
+```bash
+export AWS_PROFILE=<your admin profile>
+scripts/dev-down.sh   # type "destroy": dev stack, platform stack, then the state bucket
+scripts/dev-up.sh     # later: steps 1 to 4, then continue with step 5 in Jenkins
+```
+
+`dev-down.sh` deletes all data (the dev database, uploads, Jenkins history, ECR images) and keeps only the deploy key in `~/.ssh`. It finishes by listing anything still tagged `Project=delivery-plus`. Pass `--keep-state-bucket` to keep the state bucket, which costs almost nothing; `dev-up.sh` then imports it. The new Jenkins host gets a new IP address, so its URL changes.
+
