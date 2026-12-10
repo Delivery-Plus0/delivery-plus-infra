@@ -73,7 +73,7 @@ resource "aws_vpc_security_group_ingress_rule" "app_ssh_jenkins" {
 
 resource "aws_vpc_security_group_egress_rule" "app_all" {
   security_group_id = aws_security_group.app.id
-  description       = "Outbound: ECR, S3, Let's Encrypt, OS updates"
+  description       = "Outbound: ECR, S3, Lets Encrypt, OS updates"
   ip_protocol       = "-1"
   cidr_ipv4         = "0.0.0.0/0"
 }

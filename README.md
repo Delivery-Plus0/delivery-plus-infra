@@ -42,7 +42,7 @@ jenkins/
   controller/           Jenkins image (LTS + plugins + Docker CLI)
   pipelines/            ci · terraform · ansible · deploy · power
 scripts/                build-images, smoke-test, env-info, tf-init, caddy-routes
-tests/                  compose rules, template rendering, web routes (+ terraform/**/tests)
+tests/                  compose rules, template rendering, web routes, EC2 descriptions (+ terraform/**/tests)
 ci/tools.Dockerfile     the tools image every pipeline runs in
 docs/                   architecture, bootstrap, pipelines, configuration, runbook
 ```
