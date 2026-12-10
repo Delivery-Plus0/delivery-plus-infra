@@ -1,7 +1,7 @@
 // dev-deploy: one backend commit and the three web apps to the dev environment.
 //
 //   1. check out the backend at BACKEND_REF (the image tag is its commit);
-//   2. run the backend's lint, tests and build (npm run verify);
+//   2. build the shared package, then run the backend's lint, tests and build (npm run verify);
 //   3. build the 12 service images and push them to ECR (skipped for tags already there);
 //   4. build the web apps against this environment's API;
 //   5. deploy with Ansible: config, pull, Kafka topics, start, wait until healthy, first admin;
@@ -81,7 +81,9 @@ pipeline {
       }
       steps {
         dir('src/backend') {
-          sh 'npm ci --no-audit --no-fund && npm run verify'
+          // As the backend's own CI does: the services import @food-delivery/shared from its build output,
+          // and a fresh clone has none, so their tests fail with "Cannot find module '@food-delivery/shared'".
+          sh 'npm ci --no-audit --no-fund && npm run build --workspace=@food-delivery/shared && npm run verify'
         }
       }
     }
