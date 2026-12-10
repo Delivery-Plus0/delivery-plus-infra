@@ -7,10 +7,10 @@ TF_TEST_DIRS := terraform/modules/host terraform/modules/app-storage terraform/m
 SHELL_SCRIPTS := $(wildcard scripts/*.sh tests/*.sh)
 
 .PHONY: lint test tf-lint tf-fmt tf-validate tflint tf-test ansible-lint yamllint shellcheck hadolint python-check \
-        compose-test templates-test web-routes-test inventory-test aws-descriptions-test docker-check clean
+        compose-test templates-test web-routes-test inventory-test aws-descriptions-test jenkinsfiles-test docker-check clean
 
 lint: tf-lint ansible-lint yamllint shellcheck hadolint python-check
-test: tf-test compose-test templates-test web-routes-test inventory-test aws-descriptions-test
+test: tf-test compose-test templates-test web-routes-test inventory-test aws-descriptions-test jenkinsfiles-test
 
 tf-lint: tf-fmt tf-validate tflint
 
@@ -69,6 +69,10 @@ web-routes-test:
 # Security group descriptions EC2 accepts (it checks them only at apply time).
 aws-descriptions-test:
 	tests/aws-descriptions.sh
+
+# Groovy forms the Jenkins script sandbox rejects at run time.
+jenkinsfiles-test:
+	tests/jenkinsfiles.sh
 
 # Everything inside the tools image, as CI runs it.
 docker-check:
