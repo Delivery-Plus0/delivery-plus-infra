@@ -32,11 +32,10 @@ extra_app_origins: []
 acme_email: ""
 ses_from_address: ""
 
-# Container users that own their data directories (cp-kafka and cp-zookeeper run as appuser 1000;
-# Postgres and Redis fix their own ownership when they start as root).
-# Owners are the uids the containers run as: this task resets them on every run, while the containers
-# keep running. root here locked Postgres (postgres:16-alpine, uid 70) and Redis (redis:7-alpine,
-# 999:1000) out of their own data on the second deploy.
+# Container users that own their data directories: cp-kafka and cp-zookeeper run as appuser 1000,
+# postgres:16-alpine as 70, redis:7-alpine as 999:1000. The task resets owners on every run while the
+# containers keep running, so these must be the containers' own users: root here locked Postgres and
+# Redis out of their data on the second deploy.
 app_data_dirs:
   - { path: postgres, owner: "70", group: "70" }
   - { path: redis, owner: "999", group: "1000" }
