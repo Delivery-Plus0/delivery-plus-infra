@@ -52,11 +52,18 @@ pipeline {
       }
       steps {
         script {
-          def info = sh(returnStdout: true, script: 'scripts/env-info.sh').trim()
-          info.split('\n').each { line ->
-            def (key, value) = line.split('=', 2)
-            env[key] = value
+          // Named assignments only: the script sandbox rejects assigning env by a computed key (DefaultGroovyMethods.putAt).
+          def info = [:]
+          sh(returnStdout: true, script: 'scripts/env-info.sh').trim().split('\n').each { line ->
+            def parts = line.split('=', 2)
+            info.put(parts[0], parts[1])
           }
+          env.INSTANCE_ID = info.INSTANCE_ID
+          env.INSTANCE_STATE = info.INSTANCE_STATE
+          env.PUBLIC_IP = info.PUBLIC_IP
+          env.PRIVATE_IP = info.PRIVATE_IP
+          env.BASE_DOMAIN = info.BASE_DOMAIN
+          env.API_URL = info.API_URL
           if (env.INSTANCE_STATE != 'running') {
             error("The app host is ${env.INSTANCE_STATE}. Start it with dev-power first.")
           }

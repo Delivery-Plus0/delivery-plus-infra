@@ -30,6 +30,7 @@ AWS access comes from the Jenkins host's instance role. No AWS keys are stored i
 | Ansible templates | [`tests/templates.sh`](../tests/templates.sh) renders them with fixtures. Caddy validates the Caddyfiles, `docker compose` validates the compose file, YAML is parsed, and the `.env` is checked against what the compose files need. |
 | Web routing | [`tests/web-routes.sh`](../tests/web-routes.sh) serves a miniature Expo export with real Caddy and checks deep links to dynamic routes. |
 | Security group descriptions | [`tests/aws-descriptions.sh`](../tests/aws-descriptions.sh) reads every security group and rule in the Terraform code and fails on a character EC2 rejects, such as an apostrophe. EC2 checks these only at apply time, so a plan and `terraform test` pass without it. |
+| Jenkinsfiles | [`tests/jenkinsfiles.sh`](../tests/jenkinsfiles.sh) fails on Groovy forms the Jenkins script sandbox rejects only when a build reaches them, such as `env[key] = value`. |
 
 ## dev-deploy
 
