@@ -39,10 +39,12 @@ RUN curl -fsSL -o /tmp/terraform.zip "https://releases.hashicorp.com/terraform/$
 COPY ci/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
-# Pipelines run as the Jenkins uid (1000), which has no home in this image.
+# Pipelines run as the Jenkins uid (1000). OpenSSH refuses to start for a uid with no passwd entry
+# ("No user exists for uid 1000"), so Ansible needs a user with that uid in the image.
 ENV HOME=/home/tools \
     ANSIBLE_HOME=/home/tools/.ansible \
     TF_PLUGIN_CACHE_DIR=/home/tools/.terraform.d/plugin-cache
-RUN mkdir -p /home/tools/.terraform.d/plugin-cache && chmod -R 1777 /home/tools
+RUN useradd --uid 1000 --user-group --home-dir /home/tools --no-create-home --shell /bin/bash tools \
+    && mkdir -p /home/tools/.terraform.d/plugin-cache && chmod -R 1777 /home/tools
 
 WORKDIR /work

@@ -18,7 +18,7 @@ AWS access comes from the Jenkins host's instance role. No AWS keys are stored i
 
 ## infra-ci: lint and test
 
-`make lint test` runs inside the tools image. The same command runs in the GitHub workflow for pull requests.
+`make lint test` runs inside the tools image. The same command runs in the GitHub workflow for pull requests. The workflow also checks that Jenkins' uid (1000) can start SSH in the image: Jenkins runs the image as that uid, and Ansible needs SSH.
 
 | Check | Tool |
 | --- | --- |
