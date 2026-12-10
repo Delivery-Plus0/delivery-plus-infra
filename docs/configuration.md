@@ -38,6 +38,7 @@ flowchart LR
 | `SMS_PROVIDER` | `disabled` | `group_vars/app.yml` |
 | `PHONE_VERIFICATION_REQUIRED` | `false` | `group_vars/app.yml` |
 | `DEFAULT_DELIVERY_RADIUS_KM` | `5` | `group_vars/app.yml` |
+| `PAYMENT_SIMULATOR_IN_PRODUCTION` | `true`: payments are simulated, no real money moves (owner decision, 2026-12-10) | `group_vars/app.yml` (`app_config.payment_simulator_in_production`) |
 | `IMAGE_TAG` (`release.env`) | the backend commit, 12 characters | `dev-deploy` |
 
 There are no AWS keys anywhere. The services use the app host's instance role, through the AWS SDK's default credential chain.
