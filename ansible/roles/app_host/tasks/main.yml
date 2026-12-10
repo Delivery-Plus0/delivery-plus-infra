@@ -29,7 +29,7 @@
     path: "{{ app_data_dir }}/{{ item.path }}"
     state: directory
     owner: "{{ item.owner }}"
-    group: "{{ item.owner }}"
+    group: "{{ item.group | default(item.owner) }}"
     mode: "0750"
   loop: "{{ app_data_dirs }}"
 
