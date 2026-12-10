@@ -29,6 +29,7 @@
       sms_provider: disabled
       phone_verification_required: false
       default_delivery_radius_km: 5
+      payment_simulator_in_production: true
       trusted_proxy_hops: 1
     web_apps:
       - { name: customer, host: app }

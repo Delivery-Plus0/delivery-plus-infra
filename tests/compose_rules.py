@@ -73,6 +73,13 @@ def main(config_path: str, env_path: str) -> int:
     if gateway_env.get("TRUSTED_PROXY_HOPS") != "1":
         problems.append("api-gateway: TRUSTED_PROXY_HOPS must be 1 behind Caddy")
 
+    # The payment simulator runs only when the host's .env says so, and its test hooks never do.
+    payment_env = services.get("payment-service", {}).get("environment") or {}
+    if payment_env.get("PAYMENT_SIMULATOR_IN_PRODUCTION") != env.get("PAYMENT_SIMULATOR_IN_PRODUCTION", "false"):
+        problems.append("payment-service: PAYMENT_SIMULATOR_IN_PRODUCTION doesn't come from the .env")
+    if str(payment_env.get("PAYMENT_TEST_HOOKS", "")).lower() == "true":
+        problems.append("payment-service: PAYMENT_TEST_HOOKS must never be on in this environment")
+
     if problems:
         print("Compose rules failed:")
         for problem in problems:

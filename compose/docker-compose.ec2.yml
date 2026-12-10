@@ -58,6 +58,11 @@ services:
   payment-service:
     <<: *service
     image: ${ECR_REGISTRY}/delivery-plus/payment-service:${IMAGE_TAG}
+    # The backend has only a simulated payment provider, and with NODE_ENV=production it refuses to
+    # start unless this is true (a closed demo). The backend's prod file doesn't pass it, so it comes
+    # from the host's .env (group_vars/app.yml, app_config.payment_simulator_in_production).
+    environment:
+      PAYMENT_SIMULATOR_IN_PRODUCTION: ${PAYMENT_SIMULATOR_IN_PRODUCTION:-false}
 
   delivery-service:
     <<: *service
