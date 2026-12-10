@@ -23,6 +23,9 @@ jobs:
       - name: Build the tools image
         run: docker build -f ci/tools.Dockerfile -t delivery-plus-infra-tools .
 
+      - name: Jenkins' uid can use SSH in the tools image
+        run: docker run --rm -u 1000:1000 delivery-plus-infra-tools ssh -G app-host > /dev/null
+
       - name: Cache TFLint plugins
         uses: actions/cache@v4
         with:
